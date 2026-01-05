@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #fdf2f2;
+  --color-foreground: #171717;
+}
+
+/* 
+  If you want to use the CSS variables as utility classes like 'bg-background' 
+  you can map them in the @theme or just use arbitrary values or standard colors.
+  For now, we stick to standard Tailwind colors + custom CSS variables for body.
+*/
+
+:root {
+  --background: #fdf2f2; /* Light red/white tint */
+  --foreground: #171717;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Utilities */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
