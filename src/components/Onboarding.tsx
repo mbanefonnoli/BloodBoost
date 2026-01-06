@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useApp } from "@/context/AppContext";
-import { Card, CardTitle } from "./ui/Card";
+import { Card } from "./ui/Card";
 import { Button } from "./ui/Button";
 import { UserProfile } from "@/types";
 
@@ -11,6 +11,7 @@ export function Onboarding() {
   const [name, setName] = useState("");
   const [diet, setDiet] = useState<'vegetarian' | 'non-vegetarian'>("non-vegetarian");
   const [lastHb, setLastHb] = useState("");
+  const [targetHb, setTargetHb] = useState("");
   const [goal, setGoal] = useState<'improve' | 'maintain'>("improve");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -20,7 +21,8 @@ export function Onboarding() {
     const profile: UserProfile = {
       name,
       diet,
-      lastHb: lastHb ? parseFloat(lastHb) : undefined,
+      lastHb: lastHb || undefined,
+      targetHb: targetHb || undefined,
       goal,
       onboarded: true
     };
@@ -68,16 +70,29 @@ export function Onboarding() {
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Last Hemoglobin (g/dL) - Optional</label>
-            <input 
-              type="number" 
-              step="0.1"
-              className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none"
-              placeholder="e.g. 11.5"
-              value={lastHb}
-              onChange={(e) => setLastHb(e.target.value)}
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Current Hb</label>
+              <input 
+                type="number" 
+                step="0.1"
+                className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none"
+                placeholder="e.g. 11.5"
+                value={lastHb}
+                onChange={(e) => setLastHb(e.target.value)}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Target Hb</label>
+              <input 
+                type="number" 
+                step="0.1"
+                className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none"
+                placeholder="e.g. 13.0"
+                value={targetHb}
+                onChange={(e) => setTargetHb(e.target.value)}
+              />
+            </div>
           </div>
 
           <div>

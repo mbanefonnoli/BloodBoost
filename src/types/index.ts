@@ -3,7 +3,8 @@ export type DietType = 'vegetarian' | 'non-vegetarian';
 export interface UserProfile {
   name: string;
   diet: DietType;
-  lastHb?: number;
+  lastHb?: string; // Changed to string to handle input field easier, will parse when needed
+  targetHb?: string; // New field for target goal
   goal: 'improve' | 'maintain';
   onboarded: boolean;
 }

@@ -6,12 +6,14 @@ import { LogDay } from "@/components/dashboard/LogDay";
 import { ScoreView } from "@/components/dashboard/ScoreView";
 import { TrendView } from "@/components/dashboard/TrendView";
 import { MealPlan } from "@/components/dashboard/MealPlan";
+import { ProfileView } from "@/components/dashboard/ProfileView";
+import { Header } from "@/components/dashboard/Header";
 import { useState, useEffect } from "react";
-import { LayoutDashboard, Activity, Utensils, LineChart } from "lucide-react";
+import { LayoutDashboard, Activity, Utensils, LineChart, User } from "lucide-react";
 
 export default function Home() {
   const { user } = useApp();
-  const [activeTab, setActiveTab] = useState<'log' | 'score' | 'trend' | 'food'>('log');
+  const [activeTab, setActiveTab] = useState<'log' | 'score' | 'trend' | 'food' | 'me'>('log');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -29,10 +31,7 @@ export default function Home() {
       case 'log':
         return (
           <>
-             <div className="mb-6 text-center">
-              <h1 className="text-2xl font-bold text-gray-800">Hi, {user.name} 👋</h1>
-              <p className="text-gray-500">Let's boost your blood today.</p>
-            </div>
+            <Header />
             <LogDay onComplete={() => setActiveTab('score')} />
           </>
         );
@@ -42,6 +41,8 @@ export default function Home() {
         return <TrendView />;
       case 'food':
         return <MealPlan />;
+      case 'me':
+        return <ProfileView />;
       default:
         return <LogDay onComplete={() => setActiveTab('score')} />;
     }
@@ -82,6 +83,13 @@ export default function Home() {
         >
           <Utensils size={24} />
           <span className="text-[10px] mt-1 font-medium">Food</span>
+        </button>
+        <button 
+          onClick={() => setActiveTab('me')}
+          className={`flex flex-col items-center p-2 rounded-xl transition-colors ${activeTab === 'me' ? 'text-red-500 bg-red-50' : 'text-gray-400 hover:bg-gray-50'}`}
+        >
+          <User size={24} />
+          <span className="text-[10px] mt-1 font-medium">Me</span>
         </button>
       </div>
     </div>
