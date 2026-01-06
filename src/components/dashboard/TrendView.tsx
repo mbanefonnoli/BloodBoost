@@ -22,7 +22,9 @@ export function TrendView() {
     setShowInput(false);
   };
 
-  const lastHb = hbRecords.length > 0 ? hbRecords[hbRecords.length - 1].value : (user?.lastHb || 0);
+  const lastHb = hbRecords.length > 0 
+    ? hbRecords[hbRecords.length - 1].value 
+    : (user?.lastHb ? parseFloat(user.lastHb) : 0);
   
   let trendStatus = "Stable";
   let trendColor = "text-gray-600";
@@ -33,7 +35,9 @@ export function TrendView() {
     else if (lastHb < prev) { trendStatus = "Declining"; trendColor = "text-red-500"; }
   }
 
-  const chartData = hbRecords.length > 0 ? hbRecords : (user?.lastHb ? [{date: 'Start', value: user.lastHb}] : []);
+  const chartData = hbRecords.length > 0 
+    ? hbRecords 
+    : (user?.lastHb ? [{date: 'Start', value: parseFloat(user.lastHb)}] : []);
 
   return (
     <Card className="mb-6">
